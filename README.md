@@ -1,7 +1,26 @@
 # Volley Workspace
 
-Volleyball analytics workspace for live dashboards, VSM tooling, local clip generation,
-and the first production-oriented player clips runtime.
+[![CI](https://github.com/Makaron950/volley-workspace-public/actions/workflows/ci.yml/badge.svg)](https://github.com/Makaron950/volley-workspace-public/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](pyproject.toml)
+
+Public release of a volleyball analytics workspace built around Streamlit dashboards,
+VSM processing, local clip generation, and a first-pass player clips runtime.
+
+## Highlights
+
+- Streamlit apps for live analysis, comparison workflows, and starting-lineup views
+- VSM and clip utilities for linting, extraction, and local FFmpeg-based processing
+- a sample dataset template for reception-correction experiments without private match files
+- project structure, CI, and local commands organized for repeatable solo development
+
+## Public release scope
+
+This repository is the sanitized public edition of the project:
+
+- no private VSM files or real match videos are committed
+- example media files in `examples/` are placeholders or synthetic sample assets
+- machine-specific defaults are provided through environment variables, not hard-coded paths
 
 ## Scope
 
@@ -84,6 +103,7 @@ Use environment variables when you want local prefilled paths in the apps:
 ## Additional docs
 
 - `CONTRIBUTING.md`
+- `SECURITY.md`
 - `docs/README-smoke.md`
 - `docs/CHANGELOG-live.md`
 - `docs/player_clips_platform_architecture.md`
