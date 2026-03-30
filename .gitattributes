@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+*.gif binary
+*.jpeg binary
+*.jpg binary
+*.mp4 binary
+*.parquet binary
+*.png binary
+*.sqlite3 binary
+*.xlsx binary

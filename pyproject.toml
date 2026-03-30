@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "volley-workspace"
+version = "0.1.0"
+description = "Local volleyball analytics dashboards, VSM tooling, and player clips processing."
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [
+  { name = "Krzysztof Makaryk" },
+]
+dependencies = [
+  "altair>=5.5",
+  "matplotlib>=3.10",
+  "numpy>=2.3",
+  "openpyxl>=3.1",
+  "pandas>=2.3",
+  "streamlit>=1.51",
+  "streamlit-autorefresh>=1.0.1",
+]
+
+[project.urls]
+Repository = "https://github.com/Makaron950/volley-workspace"
+Issues = "https://github.com/Makaron950/volley-workspace/issues"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4",
+]
+
+[project.scripts]
+vsm-linter = "vsm_linter:main"
+player-clips-local = "player_clips_platform.processor.local_runner:main"
+player-clips-inbox = "player_clips_platform.ingestion.local_inbox_runner:main"
+
+[tool.setuptools]
+py-modules = [
+  "start6",
+  "tune_preparation_workbook",
+  "v_asist",
+  "v_compare",
+  "volley_helpers",
+  "vsm_clips",
+  "vsm_linter",
+]
+
+[tool.setuptools.packages.find]
+include = ["vasist_split*", "player_clips_platform*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

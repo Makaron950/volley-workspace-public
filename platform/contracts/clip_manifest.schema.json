@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local/clip-manifest.schema.json",
+  "title": "Session Clip Manifest",
+  "type": "object",
+  "required": [
+    "session",
+    "clips"
+  ],
+  "properties": {
+    "session": {
+      "type": "object",
+      "required": [
+        "session_id",
+        "source_type",
+        "session_date",
+        "team_name",
+        "team_abbr",
+        "status"
+      ],
+      "properties": {
+        "session_id": {
+          "type": "string"
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "training",
+            "match"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "session_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "team_name": {
+          "type": "string"
+        },
+        "team_abbr": {
+          "type": "string"
+        },
+        "opponent_name": {
+          "type": "string"
+        },
+        "opponent_abbr": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "source_video_drive_id": {
+          "type": "string"
+        },
+        "source_vsm_drive_id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "clips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "clip_id",
+          "session_id",
+          "player_id",
+          "player_name",
+          "clip_type",
+          "combination",
+          "label",
+          "set_number",
+          "score_text",
+          "storage_path",
+          "action_key"
+        ],
+        "properties": {
+          "clip_id": {
+            "type": "string"
+          },
+          "session_id": {
+            "type": "string"
+          },
+          "player_id": {
+            "type": "string"
+          },
+          "player_name": {
+            "type": "string"
+          },
+          "team_name": {
+            "type": "string"
+          },
+          "team_abbr": {
+            "type": "string"
+          },
+          "opp_abbr": {
+            "type": "string"
+          },
+          "clip_type": {
+            "type": "string",
+            "enum": [
+              "attack",
+              "serve"
+            ]
+          },
+          "skill": {
+            "type": "string"
+          },
+          "combination": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "effect": {
+            "type": "string"
+          },
+          "set_number": {
+            "type": "integer"
+          },
+          "score_text": {
+            "type": "string"
+          },
+          "clip_start_s": {
+            "type": "number"
+          },
+          "clip_end_s": {
+            "type": "number"
+          },
+          "duration_s": {
+            "type": "number"
+          },
+          "storage_path": {
+            "type": "string"
+          },
+          "action_key": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

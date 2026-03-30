@@ -1,0 +1,9 @@
+{
+  "match_id": "M001",
+  "camera_view": "main_broadcast",
+  "fps": 25,
+  "home_team": "KED",
+  "away_team": "CZE",
+  "season": "2025/2026",
+  "notes": "Przykladowe metadane do pierwszych testow."
+}

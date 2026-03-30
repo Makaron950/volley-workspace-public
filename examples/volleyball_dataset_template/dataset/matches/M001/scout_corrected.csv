@@ -1,0 +1,3 @@
+match_id,set_no,rally_no,reception_id,team,player,start_ms,end_ms,final_effect,score_home,score_away,rotation,was_corrected
+M001,1,1,R0001,CZE,15,41234,43800,#,0,0,1,1
+M001,1,2,R0002,KED,23,50110,52720,!,1,0,4,0

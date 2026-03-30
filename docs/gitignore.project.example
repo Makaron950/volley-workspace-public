@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.coverage
+.coverage.*
+.mypy_cache/
+.ruff_cache/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+
+# Local editors
+.DS_Store
+.vscode/
+.idea/
+.env
+.env.*
+
+# Runtime and cache
+runtime/cache/
+runtime/db/
+.mplcache/
+
+# Generated outputs
+outputs/
+out_platform_test/
+out_platform_test_2/
+out_role_clips/
+out_test/
+
+# Generated workbooks and local data
+data/generated/
+
+# Notebook checkpoints
+.ipynb_checkpoints/

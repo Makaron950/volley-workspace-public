@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - "codex/**"
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Create virtual environment
+        run: python -m venv .venv
+
+      - name: Install dependencies
+        run: |
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install -e '.[dev]'
+
+      - name: Compile critical Python modules
+        shell: bash
+        run: |
+          PYTHONPATH="$PWD" .venv/bin/python -m py_compile \
+            v_asist.py \
+            tests/test_vasist_live_smoke.py \
+            vasist_split/*.py
+
+      - name: Run smoke tests
+        run: PYTHONPATH="$PWD" .venv/bin/python -m unittest -q tests/test_vasist_live_smoke.py
+
+      - name: Run linter unit tests
+        run: PYTHONPATH="$PWD" .venv/bin/python -m unittest -q tests/test_vsm_linter.py
